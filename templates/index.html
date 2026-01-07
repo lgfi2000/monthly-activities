@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monthly Bingo</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Monthly Bingo</h1>
+      <p id="monthLabel">Loading month...</p>
+
+      <div class="grid">
+        {% for activity in activities %}
+          <button class="cell" data-index="{{ loop.index0 }}">
+            {{ activity }}
+          </button>
+        {% endfor %}
+      </div>
+
+      <p class="hint">
+        Progress saves automatically. When a new month starts, last month exports to a CSV in the <code>exports/</code> folder.
+      </p>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
